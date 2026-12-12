@@ -1,4 +1,4 @@
-﻿#---------------------------------------------------------------------------
+#---------------------------------------------------------------------------
 # Global Logging Configuration (Log Rotation)
 #---------------------------------------------------------------------------
 x-logging: &default-logging
@@ -261,8 +261,8 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-n8n}
       TZ: ${COMMON_TIMEZONE:-Asia/Tokyo}
     volumes:
-      - postgres_data_docker_volume:/var/lib/postgresql/data
-      - postgres_userhome_docker_volume:/var/lib/postgresql
+      # PostgreSQL 18+ stores data in /var/lib/postgresql/<version>/docker; single mount at /var/lib/postgresql
+      - postgres_data_docker_volume:/var/lib/postgresql
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-n8n} -d ${POSTGRES_DB:-n8n}" ]
       interval: 10s
@@ -398,8 +398,6 @@ volumes:
     # name: "${PLAYWRIGHT_VOLUME_NAME:-eoPlaywrightDataVolume}"
   postgres_data_docker_volume:
     # name: "${POSTGRES_VOLUME_NAME:-eoPostgresDataVolume}"
-  postgres_userhome_docker_volume:
-    # name: "${POSTGRES_USERHOME_VOLUME_NAME:-eoPostgresUserHomeVolume}"
   redis_data_docker_volume:
     # name: "${REDIS_VOLUME_NAME:-eoRedisDataVolume}"
   caddy_data_docker_volume:
